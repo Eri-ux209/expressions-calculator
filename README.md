@@ -10,6 +10,7 @@ seguindo a precedência de cada operador
 - Multiplicação: '*'
 - Divisão: '/'
 - Módulo: '%'
+- Potenciação: '^'
 
 ## Tecnologias
 
@@ -38,17 +39,19 @@ mvn exec:java
 
  
 | Expressão      |Resultado  |
-|----------------|-----------|
-| `3 + 4 * 2`    | `11`      |
-| `10 / 2 - 3`   | `2`       |
-| `17 % 5 + 1`   | `3`       |
+|------------------|-----------|
+| `3 + 4 * 2`      | `11`      |
+| `10 / 2 - 3`     | `2`       |
+| `17 % 5 + 1`     | `3`       |
+| `(1+2)*5`        | `15`      |
+| `((2*2)+(3^2))-3`| `10`      |
 
 
 ## Próximos Passos
 
-- [ ] Suporte a parênteses
+- [x] Suporte a parênteses
 - [x] Números decimais
-- [ ] Potenciação
+- [x] Potenciação
 
 ## Licença
 Distribuído sob a licença MIT. Veja `LICENSE` para mais informações.

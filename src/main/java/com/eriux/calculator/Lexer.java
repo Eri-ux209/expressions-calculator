@@ -21,7 +21,8 @@ public class Lexer {
 	private void scanToken() {
 		char c = advance();
 		switch (c) {
-			case '/', '*', '-', '+', '%' -> tokens.add(new Token(c, Type.OPERATOR));
+			case '(', ')' -> tokens.add(new Token(c, Type.PARENTHESES));
+			case '/', '*', '-', '+', '%', '^' -> tokens.add(new Token(c, Type.OPERATOR));
 			case '.', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' -> scanNumber(c);
 			case '\n' -> { break; }
 			default -> throw new IllegalArgumentException("Invalid Operator " + c);

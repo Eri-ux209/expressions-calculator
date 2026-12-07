@@ -3,7 +3,7 @@ package com.eriux.calculator;
 import java.util.List;
 
 public class Parser {
-	private static final String OPS = "+-*/%";
+	private static final String OPS = "+-*/%^";
 	private List<Token> tokens;
 	private int current = 0;
 
@@ -28,18 +28,15 @@ public class Parser {
 	        if (prec < minPrec) break;
 			
 	        advance();
-	    	double right = parseExpr(prec + 1);
+	    	double right = parseExpr(c == '^' ? prec : prec + 1);
 	        left = switch (c) {
 	            case '+' -> left + right;
 	            case '-' -> left - right;
 	            case '*' -> left * right;
-				case '%'  -> {
+				case '^' -> Math.pow(left, right);
+				case '%', '/'  -> {
 					if (right == 0.0) throw new ArithmeticException("Zero division NOT possible!");
-					yield left % right;
-				}
-				case '/'  -> {
-					if (right == 0.0) throw new ArithmeticException("Zero division NOT possible!");
-					yield left / right;
+					yield c == '%' ? left % right : left / right;
 				}
 				default -> throw new IllegalStateException("Operador inesperado: " + c);
 	        };
@@ -51,6 +48,7 @@ public class Parser {
 		return switch ((char)operator.value()) {
 			case '+', '-' -> 1;
 			case '/', '*', '%' -> 2;
+			case '^' -> 3;
 			default -> 0;
 		};
 	}
@@ -60,8 +58,16 @@ public class Parser {
 		if (tk == Token.EOE) throw new IllegalArgumentException("Expressão incompleta");
     	if (tk.value() instanceof Character c) {
 			if (c == '-') return -parseLit();
+			if (c == '+') return +parseLit();
+			if (c == '(') {
+            	double v = parseExpr(0);
+            	Token close = advance();
+            	if (!(close.value() instanceof Character ch) || ch != ')')
+                	throw new IllegalArgumentException("')' esperado");
+            	return v;
+        	}
 			throw new IllegalArgumentException("Token inesperado: " + c);
-		} 
+		}
 		try {
         	return Double.parseDouble((String) tk.value());
    		} catch (NumberFormatException e) {

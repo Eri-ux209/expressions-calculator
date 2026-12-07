@@ -13,7 +13,7 @@ public class App {
 		Scanner scanner = new Scanner(System.in);
 
 		System.out.println("CLI Calculator");
-		System.out.println("Supported Operations: +, -, /, *, %");
+		System.out.println("Supported Operations: +, -, /, *, %, ^");
 		System.out.println("Type exit to quit");
 
 		String expression = null;
